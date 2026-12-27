@@ -1,0 +1,45 @@
+body:has(dialog[open]) { overflow: hidden }
+dialog {
+  border: none;
+  color: inherit;
+  border-radius: 16px;
+  padding: 24px;
+  width: min(590px, 94vw);
+  max-height: 90dvh;
+  box-shadow: 0 15px 60px #0e1f4633;
+  overflow-wrap: anywhere;
+}
+dialog::backdrop { background: #13233e70 }
+dialog .heading { margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid var(--border) }
+dialog .heading button { border: 0; padding: 6px }
+dialog h3 { font-size: 18px }
+dialog form { display: grid; gap: 16px }
+dialog textarea { resize: vertical }
+dialog p { color: #495774; line-height: 1.6; white-space: pre-wrap }
+.description { margin: 16px 0 20px }
+.actions, .attachments, .reply, .summary, .resolution, .upload, dialog a {
+  display: flex; align-items: center; gap: 12px;
+}
+.actions { justify-content: flex-end; grid-column: 1 / -1 }
+.actions span { font-size: 13px; color: var(--muted) }
+.edit { grid-template-columns: 1.2fr 1fr 1.1fr; background: #f5f7fc; padding: 16px; border-radius: 10px; gap: 12px }
+.edit label { min-width: 0 }
+.edit select { padding: 9px 6px; font-size: 13px }
+.edit button { font-size: 13px; padding: 8px 12px }
+dialog .resolution { color: #067956; margin: 12px 0; font-size: 13px }
+.attachments { margin: 20px 0 12px }
+.upload, dialog a { font-weight: 550; font-size: 13px; gap: 6px; color: var(--blue); text-decoration: none; cursor: pointer; position: relative }
+.upload input { opacity: 0; width: 100%; height: 100%; position: absolute; inset: 0; cursor: pointer }
+.upload:focus-within { outline: 2px solid var(--blue) }
+dialog a { margin-bottom: 8px }
+dialog h4 { border-top: 1px solid var(--border); padding-top: 20px; margin: 20px 0 16px }
+.comment { display: flex; gap: 10px; margin: 16px 0; font-size: 13px }
+.comment time { margin-left: 6px; font-size: 11px }
+.comment p { margin-top: 5px }
+.reply input { flex: 1 }
+@media (max-width: 540px) {
+  dialog { padding: 18px }
+  .edit { grid-template-columns: 1fr 1fr }
+  .edit label:first-child { grid-column: 1 / -1 }
+  .summary { flex-wrap: wrap }
+}
