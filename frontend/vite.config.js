@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite'
 
 export default defineConfig({
-  server: { proxy: { '/api': 'https://backend-olive-one-37.vercel.app/' } }
+  // Local development only. Vercel uses the rewrites in vercel.json.
+  server: { proxy: { '/api': 'http://127.0.0.1:8080' } }
 })

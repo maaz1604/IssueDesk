@@ -9,7 +9,9 @@ export default function Login({ onLogin }) {
   const [busy, setBusy] = useState(false)
 
   useEffect(() => {
-    api('/config').then(data => setDemo(data.demo)).catch(() => setError('Cannot reach the server.'))
+    api('/config')
+      .then(data => setDemo(data.demo))
+      .catch(err => setError(err.message || 'Cannot reach the server.'))
   }, [])
 
   async function signIn(email, password) {

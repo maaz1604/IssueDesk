@@ -13,6 +13,9 @@ export async function api(path, method = 'GET', data) {
     window.location.reload()
   }
   const text = await response.text()
+  if (text && !response.headers.get('content-type')?.includes('application/json')) {
+    throw new Error(`Unexpected API response (HTTP ${response.status}). Check the backend and /api routing.`)
+  }
   const result = text ? JSON.parse(text) : null
   if (!response.ok) throw new Error(result?.error || 'Request failed')
   return result

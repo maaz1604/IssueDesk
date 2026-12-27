@@ -81,5 +81,3 @@ Keep the Go server running. In a second terminal, run the following from the rep
 ```sh
 npm run dev --prefix frontend
 ```
-
-Open the URL Vite prints. Vite reloads the page as you edit React components and forwards `/api` requests to the Go server. Rebuild the frontend to see those changes on port 8080.
