@@ -19,7 +19,7 @@ The React frontend calls a Go REST API. Gin checks the signed-in user’s permis
 | Layer | Technologies | Source |
 | --- | --- | --- |
 | Frontend | React, Vite, CSS, Lucide | [Ticket list](frontend/src/TicketList.jsx) · [Ticket details](frontend/src/TicketDetails.jsx) |
-| Backend | Go, Gin, pgx | [Routes](backend/main.go) · [Ticket handlers](backend/tickets.go) |
+| Backend | Go, Gin | [Routes](backend/main.go) · [Ticket handlers](backend/tickets.go) |
 | Authentication | bcrypt password hashes, JWT sessions in HTTP-only cookies | [Authentication handlers](backend/auth.go) |
 | Database | PostgreSQL on Neon | [Schema](backend/schema.sql) · [Sample data](backend/demo.sql) |
 
